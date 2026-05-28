@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uber Real-Time Demand Simulator</title>
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Panel -->
+        <div class="sidebar">
+            <div class="header">
+                <h1>Demand Radar</h1>
+                <div class="pulse-indicator">
+                    <span class="pulse"></span> Live
+                </div>
+            </div>
+            
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-title">Active Hotspots</div>
+                    <div class="stat-value" id="hotspot-count">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-title">Max Surge Multiplier</div>
+                    <div class="stat-value surge-high" id="max-surge">1.0x</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-title">Total Demand (Last Window)</div>
+                    <div class="stat-value" id="total-demand">0</div>
+                </div>
+            </div>
+
+            <!-- Live Chart Container -->
+            <div class="chart-container">
+                <canvas id="demandChart"></canvas>
+            </div>
+
+            <div class="legend-container">
+                <h3>Surge Pricing Legend</h3>
+                <div class="legend-item">
+                    <span class="color-box" style="background: rgba(0, 0, 255, 0.4)"></span>
+                    <span>Normal (1.0x - 1.2x)</span>
+                </div>
+                <div class="legend-item">
+                    <span class="color-box" style="background: rgba(0, 255, 0, 0.5)"></span>
+                    <span>Elevated (1.3x - 1.8x)</span>
+                </div>
+                <div class="legend-item">
+                    <span class="color-box" style="background: rgba(255, 255, 0, 0.6)"></span>
+                    <span>High (1.9x - 2.4x)</span>
+                </div>
+                <div class="legend-item">
+                    <span class="color-box" style="background: rgba(255, 0, 0, 0.8)"></span>
+                    <span>Critical (2.5x - 3.0x)</span>
+                </div>
+            </div>
+
+            <div class="info-container" style="background: rgba(0, 0, 0, 0.2); border-radius: 12px; padding: 16px; margin-top: 16px; font-size: 0.8rem; color: var(--text-secondary); line-height: 1.4;">
+                <h3 style="font-size: 0.9rem; color: #ffffff; margin-bottom: 8px;">How It Works</h3>
+                <p><strong>1. Simulation:</strong> A Python script acts like thousands of passengers constantly requesting rides randomly across Hyderabad.</p>
+                <p style="margin-top: 8px;"><strong>2. Processing Engine:</strong> Another script constantly analyzes the live data, grouping rides into tiny neighborhoods. If an area gets flooded with requests in a 30-second window, it calculates a <em>surge multiplier</em>.</p>
+                <p style="margin-top: 8px;"><strong>3. Live UI:</strong> This dashboard fetches the latest math every 2 seconds, dynamically rendering the glowing red surge hotspots on the map!</p>
+            </div>
+        </div>
+
+        <!-- Map Container -->
+        <div id="map"></div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- Leaflet Heatmap Plugin -->
+    <script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
